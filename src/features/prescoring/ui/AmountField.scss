@@ -1,0 +1,57 @@
+.amount-field {
+  border: 1px solid #7b61ff;
+  border-radius: 12px;
+  padding: 16px;
+
+  &__input {
+    border: none;
+    background: #f5f0e6;
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+    padding-left: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+
+  &__slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: #e2e8f0;
+    border-radius: 1px;
+    outline: none;
+    margin-bottom: 8px;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #7b61ff;
+      cursor: pointer;
+      border: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #7b61ff;
+      cursor: pointer;
+      border: none;
+    }
+  }
+
+  &__minmax {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+  }
+}

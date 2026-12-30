@@ -1,0 +1,58 @@
+.footer {
+  width: 1300px;
+  margin: 48px auto 0;
+  padding: 48px 32px 24px;
+  background: #e5e5e5;
+  border-radius: 24px 24px 0 0;
+  box-sizing: border-box;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  &__logo {
+    img {
+      height: 32px;
+    }
+  }
+
+  &__contacts {
+    text-align: right;
+  }
+
+  &__phone {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  &__email {
+    font-size: 14px;
+    color: #1a1a1a;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-bottom: 24px;
+
+    a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 14px;
+    }
+  }
+
+  &__cookies {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 2px solid rgba(255, 255, 255, 0.81);
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+  }
+}

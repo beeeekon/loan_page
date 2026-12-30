@@ -1,0 +1,19 @@
+.rates {
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  &__label {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  &__value {
+    font-size: 14px;
+    white-space: pre-line;
+  }
+}

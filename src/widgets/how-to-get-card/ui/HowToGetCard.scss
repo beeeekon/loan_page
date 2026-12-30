@@ -1,0 +1,55 @@
+.how-to-get-card {
+  margin: 40px 32px;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 32px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  &__steps {
+    display: flex;
+    gap: 24px;
+    text-align: left;
+  }
+
+  &__step {
+    flex: 1;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    flex-shrink: 0;
+  }
+
+  &__line {
+    flex: 1;
+    height: 1px;
+    background: #ccc;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    color: #1a1a1a;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,29 @@
+.cashback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  &__item {
+    padding: 24px;
+    border-radius: 16px;
+
+    &--light {
+      background: #eef1ef;
+    }
+
+    &--dark {
+      background: #b8c4d4;
+    }
+  }
+
+  &__text {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  &__percent {
+    font-size: 28px;
+    font-weight: 700;
+  }
+}

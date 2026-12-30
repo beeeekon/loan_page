@@ -1,0 +1,38 @@
+.tabs {
+  margin: 24px 32px;
+
+  &__list {
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  &__tab {
+    padding: 12px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    position: relative;
+
+    &--active {
+      color: #1a1a1a;
+      font-weight: 600;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: #c9a227;
+      }
+    }
+  }
+
+  &__panel {
+    padding: 24px 0;
+  }
+}

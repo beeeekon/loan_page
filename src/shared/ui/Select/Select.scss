@@ -1,0 +1,27 @@
+.select-wrapper {
+  margin-bottom: 0;
+}
+
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f5f0e6;
+  font-size: 14px;
+
+  &:focus {
+    border-color: #7b61ff;
+    outline: none;
+    background: #fff;
+  }
+
+  &--error {
+    border-color: #e53935;
+  }
+
+  &__error-text {
+    color: #e53935;
+    font-size: 12px;
+  }
+}

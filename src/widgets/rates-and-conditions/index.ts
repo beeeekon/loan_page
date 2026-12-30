@@ -1,0 +1,1 @@
+export { RatesAndConditions } from './ui/RatesAndConditions';
