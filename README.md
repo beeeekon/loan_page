@@ -1,75 +1,81 @@
-# React + TypeScript + Vite
+# NeoBank — Loan Page (MVP Level 3–4)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Фронтенд-часть проекта NeoBank: страница оформления кредитной карты (Loan Page) и форма Prescoring.
 
-Currently, two official plugins are available:
+## Что сделано
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Вёрстка страницы Loan по макету Figma: https://www.figma.com/design/0vxGn8vXwIEax7g9rlhcmz/NeoBank--Copy-?node-id=74-514 
+- Компоненты с нуля в `src/shared/ui`: `Tabs`, `Accordion`, `Tooltip`, `Divider`, `Loader`.
+- Базовые `Input`, `Select`, `Label`
+- Форма Prescoring на React Hook Form + Yup:
+- Интеграция с backend: `POST /deal/statement` через прокси Vite (в dev) и nginx (в Docker).
+- Архитектура Feature-Sliced Design: app → pages → widgets → features → entities → shared.
+- Docker: multi-stage `Dockerfile` (node → nginx) и `nginx.conf` с проксированием `/deal` и `/calculator`.
 
-## React Compiler
+## Стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React + TypeScript
+- Vite
+- React Router
+- React Hook Form + Yup
+- SCSS
+- ESLint + Prettier
+- Docker + nginx
 
-## Expanding the ESLint configuration
+## Запуск локально
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    npm install
+    npm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Открыть http://localhost:5173.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Для работы формы backend (deal, calculator) должен быть запущен на http://localhost:8080 и http://localhost:8000 — Vite проксирует /deal и /calculator на них (см. `vite.config.ts`).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Запуск в Docker
 
-```
+    docker build -t loan_page .
+    docker run -p 3000:80 loan_page
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Открыть http://localhost:3000.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Внутри контейнера nginx проксирует /deal → http://deal:8080, /calculator → http://calculator:8000. Это работает, когда все сервисы в одной Docker-сети.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Запуск всего проекта из GitHub
 
-```
+1. Клонируй четыре репозитория рядом в одну папку:
+
+    git clone https://github.com/beeeekon/loan_calculator.git
+
+   
+    git clone https://github.com/beeeekon/deal.git
+
+   
+    git clone https://github.com/beeeekon/loan_page.git
+
+   
+    git clone https://github.com/beeeekon/neo-bank-infra.git
+
+3. Перейди в neo-bank-infra, скопируй .env.example в .env:
+
+    cd neo-bank-infra
+    cp .env.example .env
+
+4. Запусти всё одной командой:
+
+    docker compose up --build -d
+
+5. Сервисы:
+
+- Фронт: http://localhost:3000
+- Deal Swagger: http://localhost:8080/swagger-ui/index.html
+- Calculator Swagger: http://localhost:8003/docs
+
+## Структура
+
+    src/
+    ├── app/         — App, router
+    ├── pages/       — LoanPage
+    ├── widgets/     — Header, Hero, AboutCard, RatesAndConditions, Cashback, Faq, HowToGetCard, PrescoringForm, Footer
+    ├── features/    — prescoring (schema, types, AmountField)
+    ├── entities/    — loan (DTO-типы)
+    └── shared/      — ui (Tabs, Accordion, Tooltip, Divider, Loader, Input, Select, Label), api, lib
